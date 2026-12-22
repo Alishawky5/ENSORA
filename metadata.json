@@ -1,0 +1,6 @@
+{
+  "name": "KADR | كادر — Photography Platform",
+  "description": "منصة احترافية تجمع المصورين والعملاء: استعراض الأعمال، باقات الاشتراك الديناميكية بنظام الدفعات المؤقتة، المنشورات، الفيديوهات القصيرة، والمحادثات الفورية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

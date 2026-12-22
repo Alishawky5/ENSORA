@@ -1,0 +1,725 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Platform administrator record and granular admin permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "permissions": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "permissions", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account PII and role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "publicId": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "onboardingCompleted": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["photographer", "client"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "temp_banned"] },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "mediaStyle": { "type": "object" },
+        "termsAccepted": { "type": "boolean" },
+        "banExpiresAt": { "type": "string", "format": "date-time" },
+        "banExpiresAtMs": { "type": "number" },
+        "banReason": { "type": "string", "maxLength": 400 },
+        "warningCount": { "type": "number" },
+        "lastWarningMessage": { "type": "string", "maxLength": 400 },
+        "lastWarningAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "status", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "PhotographerProfile": {
+      "title": "PhotographerProfile",
+      "description": "Public photographer showcase profile and package-governed metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 64 },
+        "username": { "type": "string", "maxLength": 32 },
+        "publicId": { "type": "string", "maxLength": 32 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "mediaStyle": { "type": "object" },
+        "busyDates": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "specialties": { "type": "array" },
+        "city": { "type": "string", "maxLength": 100 },
+        "workAreas": { "type": "array" },
+        "startingPrice": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "profileRatingsCount": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "completedBookingsCount": { "type": "number" },
+        "currentPackageId": { "type": "string", "maxLength": 128 },
+        "activeBatchId": { "type": "string", "maxLength": 128 },
+        "subscriptionEndsAt": { "type": "string", "format": "date-time" },
+        "galleryCount": { "type": "number" },
+        "videosCount": { "type": "number" },
+        "postsCount": { "type": "number" },
+        "storageUsedMb": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "featuredTierSlot": { "type": "string", "enum": ["basic_50", "pro_20", ""] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "hideEquipment": { "type": "boolean" },
+        "hideSocialLinks": { "type": "boolean" },
+        "hideStats": { "type": "boolean" },
+        "nameNeonGlow": { "type": "boolean" },
+        "neonColor": { "type": "string", "maxLength": 20 },
+        "showPhone": { "type": "boolean" },
+        "businessPhone": { "type": "string", "maxLength": 32 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "websiteUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "city", "specialties", "currentPackageId", "isActive", "createdAt", "updatedAt"]
+    },
+    "FeatureDefinition": {
+      "title": "FeatureDefinition",
+      "description": "Independent dynamic permission/feature definition controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "labelAr": { "type": "string", "maxLength": 120 },
+        "labelEn": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["media", "visibility", "contact", "social"] },
+        "isEnabledGlobally": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "labelAr", "labelEn", "category", "isEnabledGlobally"]
+    },
+    "SubscriptionPackage": {
+      "title": "SubscriptionPackage",
+      "description": "Dynamic photographer subscription package configured by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionAr": { "type": "string", "maxLength": 600 },
+        "descriptionEn": { "type": "string", "maxLength": 600 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "durationDays": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "showOnHome": { "type": "boolean" },
+        "homeOrder": { "type": "number" },
+        "homeDisplayLimit": { "type": "number" },
+        "batchMaxSubscribers": { "type": "number" },
+        "features": { "type": "object" },
+        "limits": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameAr", "nameEn", "price", "currency", "durationDays", "isActive", "showOnHome", "homeOrder", "features", "limits"]
+    },
+    "SubscriptionBatch": {
+      "title": "SubscriptionBatch",
+      "description": "Time-boxed batch registration window and shared benefit period.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "packageNameAr": { "type": "string", "maxLength": 80 },
+        "packageNameEn": { "type": "string", "maxLength": 80 },
+        "titleAr": { "type": "string", "maxLength": 120 },
+        "titleEn": { "type": "string", "maxLength": 120 },
+        "registrationOpensAt": { "type": "string", "format": "date-time" },
+        "registrationDurationHours": { "type": "number" },
+        "registrationClosesAt": { "type": "string", "format": "date-time" },
+        "benefitStartsAt": { "type": "string", "format": "date-time" },
+        "benefitDurationDays": { "type": "number" },
+        "benefitEndsAt": { "type": "string", "format": "date-time" },
+        "priceSnapshot": { "type": "number" },
+        "currencySnapshot": { "type": "string", "maxLength": 10 },
+        "featuresSnapshot": { "type": "object" },
+        "limitsSnapshot": { "type": "object" },
+        "maxSubscribers": { "type": "number" },
+        "subscribersCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["upcoming", "open", "active", "expired", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "packageId", "titleAr", "titleEn", "registrationOpensAt", "registrationClosesAt", "benefitStartsAt", "benefitEndsAt", "priceSnapshot", "currencySnapshot", "featuresSnapshot", "limitsSnapshot", "status"]
+    },
+    "BatchSubscription": {
+      "title": "BatchSubscription",
+      "description": "Photographer membership record inside a specific batch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "photographerName": { "type": "string", "maxLength": 120 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "packageNameEn": { "type": "string", "maxLength": 80 },
+        "pricePaid": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "paymentMode": { "type": "string", "enum": ["prototype_test"] },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "benefitStartsAt": { "type": "string", "format": "date-time" },
+        "benefitEndsAt": { "type": "string", "format": "date-time" },
+        "featuresSnapshot": { "type": "object" },
+        "limitsSnapshot": { "type": "object" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "batchId", "packageId", "pricePaid", "currency", "paymentMode", "status", "joinedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Gallery photograph or album item owned by a photographer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "albumTitle": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 1500 },
+        "cameraInfo": { "type": "string", "maxLength": 120 },
+        "sizeMb": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "albumTitle", "title", "imageUrl", "isHidden", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Multi-image photography post with hashtags, likes, comments, and shares.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "photographerName": { "type": "string", "maxLength": 120 },
+        "photographerAvatar": { "type": "string", "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 2000 },
+        "hashtags": { "type": "array" },
+        "mediaUrls": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "repostedFromPostId": { "type": "string", "maxLength": 128 },
+        "repostedFromAuthorId": { "type": "string", "maxLength": 128 },
+        "repostedFromAuthorName": { "type": "string", "maxLength": 120 },
+        "repostedFromAuthorAvatar": { "type": "string", "maxLength": 1000 },
+        "repostedFromCaption": { "type": "string", "maxLength": 2000 },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "photographerName", "caption", "mediaUrls", "likesCount", "commentsCount", "sharesCount", "isHidden", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "User like record on a post.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or threaded reply on a post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "parentCommentId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "ShortVideo": {
+      "title": "ShortVideo",
+      "description": "Vertical or embedded YouTube video reel with independent visibility flags.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "photographerName": { "type": "string", "maxLength": 120 },
+        "photographerAvatar": { "type": "string", "maxLength": 1000 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "videoUrl": { "type": "string", "maxLength": 1500 },
+        "posterUrl": { "type": "string", "maxLength": 1500 },
+        "durationSec": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "isPublicInFeed": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "photographerName", "title", "videoUrl", "likesCount", "sharesCount", "isPublicInFeed", "isHidden", "createdAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "User like record on a short video.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 chat room between a client and a photographer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientAvatar": { "type": "string", "maxLength": 1000 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "photographerName": { "type": "string", "maxLength": 120 },
+        "photographerAvatar": { "type": "string", "maxLength": 1000 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "clientUnreadCount": { "type": "number" },
+        "photographerUnreadCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "clientId", "photographerId", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a private conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 1500 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "status": { "type": "string", "enum": ["sent", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "text", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for security, bookings, payments, social interactions, and subscription events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["message", "like", "comment", "reply", "repost", "rating", "payment_request", "subscription", "booking", "expiry_warning", "expired", "system"] },
+        "titleAr": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "bodyAr": { "type": "string", "maxLength": 400 },
+        "bodyEn": { "type": "string", "maxLength": 400 },
+        "linkView": { "type": "string", "maxLength": 64 },
+        "linkTargetId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "type", "titleAr", "titleEn", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User abuse or content moderation report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["post", "video", "photographer", "conversation", "user"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "reviewed", "resolved", "dismissed"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform configuration controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "fallbackPackageId": { "type": "string", "maxLength": 128 },
+        "enableRatings": { "type": "boolean" },
+        "demoEnabled": { "type": "boolean" },
+        "siteTitleAr": { "type": "string", "maxLength": 120 },
+        "siteTitleEn": { "type": "string", "maxLength": 120 },
+        "announcementAr": { "type": "string", "maxLength": 300 },
+        "announcementEn": { "type": "string", "maxLength": 300 },
+        "paymentMethods": { "type": "object" },
+        "homeShowcasePackageIds": { "type": "array" },
+        "homeShowcaseLimit": { "type": "number" },
+        "adminNotifyUids": { "type": "array" },
+        "searchConfig": { "type": "object" },
+        "siteControls": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fallbackPackageId", "enableRatings"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative action audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetType": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "summary", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Client review on a photographer profile tied to a completed booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "verifiedBooking": { "type": "boolean" },
+        "isDemoSeed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "clientId", "clientName", "rating", "createdAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Subscription transfer verification request submitted by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "packageNameAr": { "type": "string", "maxLength": 120 },
+        "packageNameEn": { "type": "string", "maxLength": 120 },
+        "batchId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "originalAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "paymentMethodKey": { "type": "string" },
+        "paymentMethodLabel": { "type": "string", "maxLength": 60 },
+        "walletAccount": { "type": "string", "maxLength": 120 },
+        "senderPhoneOrRef": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "reviewedBy": { "type": "string", "maxLength": 254 }
+      },
+      "required": ["id", "userId", "userEmail", "userName", "packageId", "packageNameAr", "packageNameEn", "amount", "currency", "paymentMethodKey", "paymentMethodLabel", "walletAccount", "senderPhoneOrRef", "status", "createdAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Discount coupon applicable to subscription packages and/or session bookings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "titleAr": { "type": "string", "maxLength": 120 },
+        "titleEn": { "type": "string", "maxLength": 120 },
+        "appliesTo": { "type": "string", "enum": ["packages", "bookings", "both"] },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "maxDiscountAmount": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "titleAr", "titleEn", "appliesTo", "discountType", "discountValue", "maxUses", "usedCount", "isActive", "createdAt"]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Photography session booking and inquiry workflow between client and creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "clientId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "clientEmail": { "type": "string", "maxLength": 254 },
+        "clientPhone": { "type": "string", "maxLength": 32 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "photographerName": { "type": "string", "maxLength": 120 },
+        "serviceType": { "type": "string", "maxLength": 120 },
+        "eventDate": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 200 },
+        "budget": { "type": "number" },
+        "originalAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "cancelled", "completed"] },
+        "statusReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientId", "clientName", "photographerId", "photographerName", "serviceType", "eventDate", "location", "status", "createdAt", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique lowercase username reservation mapping to a single uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "PublicIdClaim": {
+      "title": "PublicIdClaim",
+      "description": "Unique public account ID reservation mapping to a single uid.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "publicId": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "publicId", "createdAt"]
+    },
+    "ContentShare": {
+      "title": "ContentShare",
+      "description": "Single-share-per-account tracking document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "ProfileRating": {
+      "title": "ProfileRating",
+      "description": "Direct user rating on a photographer profile (1-5 stars).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "photographerId": { "type": "string", "maxLength": 128 },
+        "raterId": { "type": "string", "maxLength": 128 },
+        "raterName": { "type": "string", "maxLength": 120 },
+        "raterAvatar": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "photographerId", "raterId", "raterName", "rating", "createdAt", "updatedAt"]
+    },
+    "PhotographerPrivate": {
+      "title": "PhotographerPrivate",
+      "description": "Private photographer operational data (hidden business phone, payout notes) strictly isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "privatePhone": { "type": "string", "maxLength": 32 },
+        "payoutNotes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Permanent Cloudinary uploaded media metadata and target record linkage stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["cloudinary"] },
+        "secureUrl": { "type": "string", "minLength": 16, "maxLength": 1500 },
+        "publicId": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "resourceType": { "type": "string", "enum": ["image", "video"] },
+        "format": { "type": "string", "maxLength": 24 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "bytes": { "type": "number" },
+        "sizeMb": { "type": "number" },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "duration": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "purpose": { "type": "string", "enum": ["avatar", "cover", "post", "portfolio", "video", "chat", "general"] },
+        "folder": { "type": "string", "maxLength": 220 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "linkedCollection": { "type": "string", "enum": ["", "users", "photographers", "posts", "portfolio_items", "videos", "messages"] },
+        "linkedRecordId": { "type": "string", "maxLength": 160 },
+        "linkError": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["uploaded", "linked", "link_failed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "provider", "secureUrl", "publicId", "resourceType", "mimeType", "bytes", "sizeMb", "visibility", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Platform administrator accounts and RBAC permissions."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account details and PII."
+    },
+    "/photographers/{uid}": {
+      "schema": { "$ref": "#/entities/PhotographerProfile" },
+      "description": "Public photographer portfolio profiles."
+    },
+    "/feature_definitions/{featureKey}": {
+      "schema": { "$ref": "#/entities/FeatureDefinition" },
+      "description": "Dynamic feature definitions assignable to packages."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPackage" },
+      "description": "Dynamic subscription packages managed by Admin."
+    },
+    "/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/SubscriptionBatch" },
+      "description": "Batch subscription windows and shared benefit timelines."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/BatchSubscription" },
+      "description": "Photographer batch subscription records and historical snapshots."
+    },
+    "/portfolio_items/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Photographer gallery photos and albums."
+    },
+    "/portfolio_items/{itemId}/shares/{uid}": {
+      "schema": { "$ref": "#/entities/ContentShare" },
+      "description": "Single-share-per-account tracking for portfolio items."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Multi-image photography posts."
+    },
+    "/posts/{postId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Post like records."
+    },
+    "/posts/{postId}/shares/{uid}": {
+      "schema": { "$ref": "#/entities/ContentShare" },
+      "description": "Single-share-per-account tracking for posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Post comments and threaded replies."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ShortVideo" },
+      "description": "Vertical short video reels."
+    },
+    "/videos/{videoId}/likes/{uid}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Short video like records."
+    },
+    "/videos/{videoId}/shares/{uid}": {
+      "schema": { "$ref": "#/entities/ContentShare" },
+      "description": "Single-share-per-account tracking for videos."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-on-1 conversations between clients and photographers."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a private conversation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Abuse and moderation reports."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform configuration."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin audit logs."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Client reviews on photographer profiles."
+    },
+    "/profile_ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/ProfileRating" },
+      "description": "Direct user profile ratings."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Global unique lowercase username index."
+    },
+    "/public_ids/{publicId}": {
+      "schema": { "$ref": "#/entities/PublicIdClaim" },
+      "description": "Global unique public account ID index."
+    },
+    "/payment_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PaymentRequest" },
+      "description": "User payment verification requests for subscription packages."
+    },
+    "/promo_codes/{promoId}": {
+      "schema": { "$ref": "#/entities/PromoCode" },
+      "description": "Promo and discount coupon codes managed by Admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Private session booking requests between clients and photographers."
+    },
+    "/photographer_private/{uid}": {
+      "schema": { "$ref": "#/entities/PhotographerPrivate" },
+      "description": "Private photographer contact/payout details accessible only to the owner and platform admins."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Permanent Cloudinary media assets with owner isolation and record-link lifecycle."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'bodamohamed90301503@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidMediaFile() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // User-owned media (avatars, covers, portfolio photos, posts, reels, chat attachments)
+    match /users/{uid}/media/{fileName} {
+      allow read: if resource == null
+        || resource.metadata == null
+        || resource.metadata.visibility != 'PRIVATE'
+        || (isSignedIn() && (request.auth.uid == uid || isAdmin()));
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && isValidMediaFile();
+      allow delete: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Admin-migrated legacy uploads preserved permanently in Firebase Storage
+    match /migrated/{allSubpaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidMediaFile();
+      allow delete: if isAdmin();
+    }
+  }
+}

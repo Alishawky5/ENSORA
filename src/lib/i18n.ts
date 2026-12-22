@@ -1,0 +1,360 @@
+import { Lang, PaymentMethodKey } from '../types/platform';
+import { EGYPT_GOVERNORATES, getEgyptCityCoordinates } from './egyptGovernorates';
+
+export const PAYMENT_METHODS: {
+  key: PaymentMethodKey;
+  labelAr: string;
+  labelEn: string;
+  placeholderAr: string;
+  placeholderEn: string;
+  badge: string;
+  accentClass: string;
+}[] = [
+  {
+    key: 'vodafone_cash',
+    labelAr: 'فودافون كاش',
+    labelEn: 'Vodafone Cash',
+    placeholderAr: 'رقم محفظة فودافون كاش (مثال: 010xxxxxxxx)',
+    placeholderEn: 'Vodafone Cash wallet number (e.g. 010xxxxxxxx)',
+    badge: 'VF',
+    accentClass: 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30',
+  },
+  {
+    key: 'etisalat_cash',
+    labelAr: 'اتصالات كاش',
+    labelEn: 'Etisalat Cash',
+    placeholderAr: 'رقم محفظة اتصالات كاش (مثال: 011xxxxxxxx)',
+    placeholderEn: 'Etisalat Cash wallet number (e.g. 011xxxxxxxx)',
+    badge: 'e&',
+    accentClass: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+  },
+  {
+    key: 'orange_cash',
+    labelAr: 'أورانج كاش',
+    labelEn: 'Orange Cash',
+    placeholderAr: 'رقم محفظة أورانج كاش (مثال: 012xxxxxxxx)',
+    placeholderEn: 'Orange Cash wallet number (e.g. 012xxxxxxxx)',
+    badge: 'OR',
+    accentClass: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30',
+  },
+  {
+    key: 'we_pay',
+    labelAr: 'وي باي',
+    labelEn: 'WE Pay',
+    placeholderAr: 'رقم محفظة وي باي (مثال: 015xxxxxxxx)',
+    placeholderEn: 'WE Pay wallet number (e.g. 015xxxxxxxx)',
+    badge: 'WE',
+    accentClass: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30',
+  },
+  {
+    key: 'instapay',
+    labelAr: 'إنستا باي',
+    labelEn: 'InstaPay',
+    placeholderAr: 'حساب إنستا باي / الرقم / البريد الإلكتروني',
+    placeholderEn: 'InstaPay handle / phone / email',
+    badge: 'IP',
+    accentClass: 'bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/30',
+  },
+  {
+    key: 'fawry',
+    labelAr: 'فوري',
+    labelEn: 'Fawry',
+    placeholderAr: 'رقم خدمة فوري / الحساب أو البريد المرتبط',
+    placeholderEn: 'Fawry merchant code / account or email',
+    badge: 'FW',
+    accentClass: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+  },
+];
+
+export const CITIES = EGYPT_GOVERNORATES;
+
+export const SPECIALTIES = [
+  { ar: 'تصوير الأعراس', en: 'Wedding Photography' },
+  { ar: 'المعمار والديكور', en: 'Architecture' },
+  { ar: 'الأزياء والبورتريه', en: 'Fashion & Portrait' },
+  { ar: 'المنتجات والإعلانات', en: 'Commercial & Product' },
+  { ar: 'الطبيعة والرحلات', en: 'Landscape & Travel' },
+  { ar: 'الفعاليات والمؤتمرات', en: 'Events & Conferences' },
+];
+
+export const GENERATED_ASSETS = {
+  brandLogo: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.05.50_PM_3ab4f937.jpeg',
+  heroStudio: '/assets/images/hero_photographer_studio_1796653515186.jpg',
+  wedding: '/assets/images/portfolio_wedding_editorial_1796653515010.jpg',
+  architecture: '/assets/images/portfolio_architecture_minimal_1796653514494.jpg',
+  fashion: '/assets/images/portfolio_fashion_portrait_1796653514981.jpg',
+  landscape: '/assets/images/portfolio_nature_landscape_1796653515068.jpg',
+  avatarLead: '/assets/images/photographer_avatar_lead_1796653516493.jpg',
+};
+
+export const dict = {
+  ar: {
+    brand: 'LINSORA',
+    brandSub: 'المصورون · جلسات التصوير · المبدعون',
+    navHome: 'الرئيسية',
+    navSearch: 'اكتشف المصورين',
+    navPlans: 'الباقات والخطط',
+    navPosts: 'المنشورات',
+    navVideos: 'الفيديوهات',
+    navChat: 'المحادثات',
+    navStudio: 'استوديو المصور',
+    navAdmin: 'الإدارة',
+    plansTitle: 'الباقات وخطط الاشتراك والدفعات',
+    compareFeatures: 'مقارنة الصلاحيات والمميزات الديناميكية',
+    demoModeBanner: 'المنصة تعمل بالوضع المباشر',
+    disableDemoBtn: 'الوضع المباشر',
+    enableDemoBtn: 'الوضع المباشر',
+    uploadFileBtn: 'رفع ملف من الجهاز',
+    signIn: 'تسجيل الدخول',
+    signUp: 'إنشاء حساب',
+    signOut: 'تسجيل الخروج',
+    notifications: 'الإشعارات',
+    noNotifications: 'لا توجد إشعارات جديدة',
+    markAllRead: 'تحديد الكل كمقروء',
+    heroKicker: 'نخبة المصورين المحترفين في مصر',
+    heroTitle: 'اعثر على المصور الذي يروي قصتك بإتقان',
+    heroLead:
+      'منصة مصرية متكاملة تجمع المصورين المحترفين والعملاء في جميع محافظات مصر عبر معارض أعمال منظمة، اشتراكات دفعات مؤقتة شفافة، ومحادثات مباشرة فورية.',
+    searchPlaceholder: 'ابحث باسم المصور أو التخصص أو المحافظة المصرية...',
+    searchBtn: 'بحث',
+    allCities: 'كل محافظات مصر',
+    allSpecialties: 'كل التخصصات',
+    viewProfile: 'عرض الملف',
+    contactNow: 'تواصل الآن',
+    startingFrom: 'يبدأ من',
+    perSession: 'للجلسة',
+    ratingsDisabled: 'التقييمات معطلة من الإدارة',
+    activeBatchesTitle: 'نوافذ التسجيل المفتوحة في الدفعات',
+    joinBatch: 'اشترك في الدفعة',
+    prototypePaymentBadge: 'اشتراك مباشر — تفعيل فوري عبر الإدارة',
+    batchOpenUntil: 'متاح حتى',
+    benefitPeriod: 'فترة الاستفادة',
+    subscribersCount: 'المشتركون',
+    emptyDatabaseTitle: 'انطلق الآن على LINSORA',
+    emptyDatabaseDesc:
+      'المنصة جاهزة للعمل المباشر! يمكنك إنشاء حساب مصور أو استعراض الباقات المتاحة والبدء في نشر أعمالك فوراً.',
+    seedBtn: 'تثبيت الباقات الافتراضية',
+    seeding: 'جاري الحفظ...',
+    statPhotographers: 'مصور معتمد',
+    statPackages: 'باقات ديناميكية',
+    statPosts: 'عمل منشور',
+    statBatches: 'دفعات اشتراك',
+    // Auth
+    authTitleSignIn: 'مرحباً بعودتك إلى لينسورا',
+    authTitleSignUp: 'انضم إلى منصة LINSORA',
+    authTitleReset: 'استعادة كلمة المرور',
+    accountType: 'نوع الحساب',
+    rolePhotographer: 'مصور محترف',
+    roleClient: 'عميل / باحث عن مصور',
+    fullName: 'الاسم الكامل',
+    email: 'البريد الإلكتروني',
+    phone: 'رقم الهاتف',
+    password: 'كلمة المرور',
+    confirmPassword: 'تأكيد كلمة المرور',
+    agreeTerms: 'أوافق على الشروط والأحكام وسياسة الخصوصية',
+    continueWithGoogle: 'المتابعة عبر Google',
+    forgotPassword: 'نسيت كلمة المرور؟',
+    sendResetLink: 'إرسال رابط الاستعادة',
+    backToSignIn: 'العودة لتسجيل الدخول',
+    // Search
+    searchTitle: 'اكتشف المصورين المحترفين',
+    minPrice: 'أقل سعر',
+    maxPrice: 'أعلى سعر',
+    sortBy: 'ترتيب حسب',
+    sortRating: 'الأعلى تقييماً',
+    sortPriceLow: 'السعر: من الأقل للأعلى',
+    sortDistance: 'الأقرب لموقعك',
+    enableLocation: 'استخدام موقعي للفرز',
+    noResults: 'لم يتم العثور على مصورين مطابقين للبحث.',
+    resetFilters: 'إعادة ضبط الفلاتر',
+    // Profile
+    tabGallery: 'المعرض والألبومات',
+    tabPosts: 'المنشورات',
+    tabVideos: 'الفيديوهات',
+    tabReviews: 'التقييمات',
+    workAreas: 'مناطق العمل',
+    contactInfo: 'معلومات التواصل',
+    phoneProtectedByPackage: 'إظهار رقم الهاتف خاضع لصلاحية الباقة الحالية',
+    linksProtectedByPackage: 'روابط التواصل خاضعة لصلاحية الباقة الحالية',
+    writeReview: 'أضف تقييمك',
+    submitReview: 'إرسال التقييم',
+    reportAction: 'إبلاغ',
+    // Posts & Videos
+    newPost: 'منشور جديد',
+    newVideo: 'إضافة فيديو يوتيوب',
+    likes: 'إعجاب',
+    comments: 'تعليق',
+    shares: 'مشاركة',
+    reply: 'رد',
+    writeComment: 'اكتب تعليقاً...',
+    writeReply: 'اكتب رداً...',
+    send: 'إرسال',
+    // Chat
+    conversations: 'المحادثات',
+    selectConversation: 'اختر محادثة أو ابدأ محادثة من ملف مصور',
+    typeMessage: 'اكتب رسالتك هنا...',
+    reportChat: 'إبلاغ عن إساءة',
+    privacyNote: 'المحادثات خاصة ومشفرة بين الطرفين ولا يطلع عليها المشرفون تلقائياً.',
+    // Studio
+    studioTitle: 'استوديو المصور والاشتراكات',
+    studioProfile: 'بيانات الملف الشخصي',
+    studioMedia: 'رفع الصور وفيديوهات يوتيوب',
+    studioBatches: 'باقاتي والدفعات',
+    saveProfile: 'حفظ التعديلات',
+    addPhoto: 'إضافة صورة للمعرض',
+    // Admin
+    adminTitle: 'لوحة تحكم مالك المنصة',
+    adminOverview: 'الإحصائيات',
+    adminPackages: 'الباقات والصلاحيات',
+    adminBatches: 'الدفعات والاشتراكات',
+    adminHome: 'الواجهة والأقسام',
+    adminUsers: 'الحسابات',
+    adminContent: 'المحتوى والبلاغات',
+    adminTeam: 'المسؤولون والسجل',
+  },
+  en: {
+    brand: 'LINSORA',
+    brandSub: 'PHOTOGRAPHERS · PHOTOSHOOTS · CREATORS',
+    navHome: 'Home',
+    navSearch: 'Discover',
+    navPlans: 'Plans',
+    navPosts: 'Posts',
+    navVideos: 'Reels',
+    navChat: 'Messages',
+    navStudio: 'My Studio',
+    navAdmin: 'Admin',
+    plansTitle: 'Packages, Subscription Plans & Batches',
+    compareFeatures: 'Dynamic Feature & Quota Comparison',
+    demoModeBanner: 'Live Production Mode Active',
+    disableDemoBtn: 'Live Mode',
+    enableDemoBtn: 'Live Mode',
+    uploadFileBtn: 'Upload File',
+    signIn: 'Sign In',
+    signUp: 'Sign Up',
+    signOut: 'Sign Out',
+    notifications: 'Notifications',
+    noNotifications: 'No new notifications',
+    markAllRead: 'Mark all read',
+    heroKicker: 'Premier Photography Across Egypt',
+    heroTitle: 'Find the photographer who frames your story',
+    heroLead:
+      'An Egyptian platform connecting verified photographers and clients across all Egyptian governorates with curated galleries, transparent batch subscriptions, and instant direct messaging.',
+    searchPlaceholder: 'Search by photographer name, specialty, or Egyptian governorate...',
+    searchBtn: 'Search',
+    allCities: 'All Egyptian Governorates',
+    allSpecialties: 'All Specialties',
+    viewProfile: 'View Profile',
+    contactNow: 'Contact Now',
+    startingFrom: 'Starting from',
+    perSession: 'per session',
+    ratingsDisabled: 'Ratings are currently disabled by Admin',
+    activeBatchesTitle: 'Open Batch Registration Windows',
+    joinBatch: 'Join Batch',
+    prototypePaymentBadge: 'Direct Subscription — Admin Verified',
+    batchOpenUntil: 'Closes at',
+    benefitPeriod: 'Benefit window',
+    subscribersCount: 'Subscribers',
+    emptyDatabaseTitle: 'Start Your Studio on LINSORA',
+    emptyDatabaseDesc:
+      'The platform is live and ready. Create a photographer account or explore available plans to start publishing your work immediately.',
+    seedBtn: 'Initialize Starter Packages',
+    seeding: 'Saving...',
+    statPhotographers: 'Photographers',
+    statPackages: 'Dynamic Packages',
+    statPosts: 'Published Works',
+    statBatches: 'Batch Cycles',
+    // Auth
+    authTitleSignIn: 'Welcome back to LINSORA',
+    authTitleSignUp: 'Create your LINSORA account',
+    authTitleReset: 'Reset your password',
+    accountType: 'Account Type',
+    rolePhotographer: 'Photographer',
+    roleClient: 'Client',
+    fullName: 'Full Name',
+    email: 'Email Address',
+    phone: 'Phone Number',
+    password: 'Password',
+    confirmPassword: 'Confirm Password',
+    agreeTerms: 'I agree to the Terms & Privacy Policy',
+    continueWithGoogle: 'Continue with Google',
+    forgotPassword: 'Forgot password?',
+    sendResetLink: 'Send Reset Link',
+    backToSignIn: 'Back to Sign In',
+    // Search
+    searchTitle: 'Discover Professional Photographers',
+    minPrice: 'Min Price',
+    maxPrice: 'Max Price',
+    sortBy: 'Sort by',
+    sortRating: 'Highest Rated',
+    sortPriceLow: 'Price: Low to High',
+    sortDistance: 'Nearest First',
+    enableLocation: 'Use my location',
+    noResults: 'No photographers matched your filters.',
+    resetFilters: 'Reset Filters',
+    // Profile
+    tabGallery: 'Gallery & Albums',
+    tabPosts: 'Posts',
+    tabVideos: 'Videos',
+    tabReviews: 'Reviews',
+    workAreas: 'Service Areas',
+    contactInfo: 'Contact Details',
+    phoneProtectedByPackage: 'Phone visibility depends on active package permissions',
+    linksProtectedByPackage: 'External links depend on active package permissions',
+    writeReview: 'Write a Review',
+    submitReview: 'Submit Review',
+    reportAction: 'Report',
+    // Posts & Videos
+    newPost: 'New Post',
+    newVideo: 'Add YouTube Video',
+    likes: 'Likes',
+    comments: 'Comments',
+    shares: 'Shares',
+    reply: 'Reply',
+    writeComment: 'Write a comment...',
+    writeReply: 'Write a reply...',
+    send: 'Send',
+    // Chat
+    conversations: 'Conversations',
+    selectConversation: 'Select a chat or click Contact Now on a photographer profile',
+    typeMessage: 'Type a message...',
+    reportChat: 'Report Abuse',
+    privacyNote: 'Conversations are private between participants and are not automatically visible to admins.',
+    // Studio
+    studioTitle: 'Photographer Studio & Batches',
+    studioProfile: 'Profile Settings',
+    studioMedia: 'Portfolio & Content',
+    studioBatches: 'Packages & Batches',
+    saveProfile: 'Save Profile',
+    addPhoto: 'Add Gallery Photo',
+    // Admin
+    adminTitle: 'Platform Owner Admin Console',
+    adminOverview: 'Analytics',
+    adminPackages: 'Packages & Permissions',
+    adminBatches: 'Batches & Subscriptions',
+    adminHome: 'Home Layout & Settings',
+    adminUsers: 'Accounts',
+    adminContent: 'Content & Reports',
+    adminTeam: 'Admins & Audit Log',
+  },
+};
+
+export function t(lang: Lang, key: keyof typeof dict['ar']): string {
+  return dict[lang][key] || dict.en[key] || key;
+}
+
+export function getCityCoordinates(cityName: string): { lat: number; lng: number } | null {
+  return getEgyptCityCoordinates(cityName);
+}
+
+export function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}

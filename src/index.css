@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cormorant Garamond', 'Cairo', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle glass surface for overlays without sacrificing contrast */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-surface {
+  background: rgba(12, 12, 14, 0.82);
+}
+
+/* Custom scrollbar for vertical video reel & chat */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animated Camera Verification Badge */
+@keyframes kadrCameraTilt {
+  0%, 74%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  78% {
+    transform: scale(1.16) rotate(-7deg);
+  }
+  84% {
+    transform: scale(1.12) rotate(5deg);
+  }
+  90% {
+    transform: scale(1.04) rotate(0deg);
+  }
+}
+
+@keyframes kadrCameraFlash {
+  0%, 74%, 88%, 100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  83% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes kadrLensPulse {
+  0%, 74%, 100% {
+    opacity: 0.75;
+  }
+  79% {
+    opacity: 1;
+  }
+}
+
+.kadr-cam-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.kadr-cam-svg {
+  animation: kadrCameraTilt 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center;
+}
+
+.kadr-cam-flash {
+  animation: kadrCameraFlash 2.8s ease-out infinite;
+  transform-origin: 18px 5px;
+}
+
+.kadr-cam-lens {
+  animation: kadrLensPulse 2.8s ease-in-out infinite;
+}
+
+/* Neon Glow Around Photographer Name & Card (Dynamic via CSS vars) */
+@keyframes kadrNeonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 8px var(--kadr-neon-glow-1, rgba(245, 158, 11, 0.5)),
+      0 0 18px var(--kadr-neon-glow-2, rgba(56, 189, 248, 0.28)),
+      inset 0 0 8px var(--kadr-neon-soft, rgba(245, 158, 11, 0.14));
+    border-color: var(--kadr-neon-border, rgba(245, 158, 11, 0.72));
+  }
+  50% {
+    box-shadow:
+      0 0 14px var(--kadr-neon-glow-1, rgba(245, 158, 11, 0.68)),
+      0 0 28px var(--kadr-neon-glow-2, rgba(245, 158, 11, 0.36)),
+      inset 0 0 12px var(--kadr-neon-soft, rgba(245, 158, 11, 0.2));
+    border-color: var(--kadr-neon, #f59e0b);
+  }
+}
+
+@keyframes kadrCardNeonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px var(--kadr-neon-border, rgba(245, 158, 11, 0.72)),
+      0 0 18px var(--kadr-neon-glow-1, rgba(245, 158, 11, 0.34)),
+      0 10px 30px -10px var(--kadr-neon-glow-2, rgba(245, 158, 11, 0.22));
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px var(--kadr-neon, #f59e0b),
+      0 0 28px var(--kadr-neon-glow-1, rgba(245, 158, 11, 0.5)),
+      0 12px 36px -8px var(--kadr-neon-glow-2, rgba(245, 158, 11, 0.34));
+  }
+}
+
+.kadr-neon-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--kadr-neon-border, rgba(245, 158, 11, 0.78));
+  background: linear-gradient(
+    135deg,
+    var(--kadr-neon-soft, rgba(245, 158, 11, 0.14)),
+    var(--kadr-neon-soft-2, rgba(56, 189, 248, 0.08))
+  );
+  text-shadow: 0 0 10px var(--kadr-neon-text, rgba(245, 158, 11, 0.45));
+  animation: kadrNeonPulse 3s ease-in-out infinite;
+}
+
+.dark .kadr-neon-tier {
+  background: linear-gradient(
+    135deg,
+    var(--kadr-neon-soft, rgba(245, 158, 11, 0.2)),
+    var(--kadr-neon-soft-2, rgba(14, 165, 233, 0.14))
+  );
+  text-shadow:
+    0 0 10px var(--kadr-neon-text, rgba(251, 191, 36, 0.7)),
+    0 0 20px var(--kadr-neon-glow-2, rgba(56, 189, 248, 0.4));
+}
+
+.kadr-neon-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--kadr-neon-border, rgba(245, 158, 11, 0.7));
+  background: linear-gradient(
+    135deg,
+    var(--kadr-neon-soft, rgba(245, 158, 11, 0.12)),
+    var(--kadr-neon-soft-2, rgba(56, 189, 248, 0.06))
+  );
+  text-shadow: 0 0 10px var(--kadr-neon-text, rgba(245, 158, 11, 0.42));
+  animation: kadrNeonPulse 3s ease-in-out infinite;
+}
+
+.dark .kadr-neon-name,
+.kadr-neon-name-overlay {
+  background: linear-gradient(
+    135deg,
+    var(--kadr-neon-soft, rgba(245, 158, 11, 0.18)),
+    var(--kadr-neon-soft-2, rgba(14, 165, 233, 0.14))
+  );
+  text-shadow:
+    0 0 10px var(--kadr-neon-text, rgba(251, 191, 36, 0.65)),
+    0 0 20px var(--kadr-neon-glow-2, rgba(56, 189, 248, 0.4));
+}
+
+.kadr-neon-card {
+  position: relative;
+  border-color: var(--kadr-neon-border, rgba(245, 158, 11, 0.75)) !important;
+  animation: kadrCardNeonPulse 3.2s ease-in-out infinite;
+}
+
+.kadr-neon-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--kadr-neon-soft, rgba(245, 158, 11, 0.1)) 0%,
+    transparent 38%,
+    var(--kadr-neon-soft-2, rgba(245, 158, 11, 0.05)) 100%
+  );
+}
+
+/* LINSORA Animated Brand Logo */
+@keyframes linsoraFloatGlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 0 14px rgba(217, 169, 68, 0.25), 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    transform: translateY(-1.5px) scale(1.025);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.45), 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+}
+
+@keyframes linsoraShimmerSweep {
+  0%, 55% {
+    transform: translateX(-140%) rotate(22deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.65;
+  }
+  85% {
+    transform: translateX(180%) rotate(22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+.linsora-logo-frame {
+  position: relative;
+  overflow: hidden;
+  animation: linsoraFloatGlow 4s ease-in-out infinite;
+}
+
+.linsora-logo-shimmer {
+  position: absolute;
+  inset: -40% 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 232, 165, 0.55),
+    transparent
+  );
+  pointer-events: none;
+  animation: linsoraShimmerSweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kadr-cam-svg,
+  .kadr-cam-flash,
+  .kadr-cam-lens,
+  .kadr-neon-tier,
+  .kadr-neon-name,
+  .kadr-neon-card,
+  .linsora-logo-frame,
+  .linsora-logo-shimmer {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .linsora-print-sheet,
+  .linsora-print-sheet * {
+    visibility: visible !important;
+  }
+
+  .linsora-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #18181b !important;
+    overflow: visible !important;
+  }
+
+  .linsora-no-print {
+    display: none !important;
+  }
+}
